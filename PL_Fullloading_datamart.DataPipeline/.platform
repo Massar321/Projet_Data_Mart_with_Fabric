@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "PL_Fullloading_datamart"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ad0242e3-f66e-89a2-4177-15d18cdc8671"
+  }
+}

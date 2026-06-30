@@ -1,0 +1,215 @@
+table DimDate
+	lineageTag: fc0f1910-2c4d-4b3f-adb1-64f3a8611e5a
+	sourceLineageTag: [dbo].[DimDate]
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 3bc34014-ae36-4933-b519-861eb39957b4
+		sourceLineageTag: DateKey
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column FullDateAlternateKey
+		dataType: string
+		sourceProviderType: varchar(10)
+		lineageTag: 4f831a7c-089b-4dca-a656-1cd700f9a2a5
+		sourceLineageTag: FullDateAlternateKey
+		summarizeBy: none
+		sourceColumn: FullDateAlternateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayNumberOfWeek
+		dataType: int64
+		formatString: 0
+		sourceProviderType: smallint
+		lineageTag: 8d49ce09-d02a-4df6-aef8-ce195652ab6c
+		sourceLineageTag: DayNumberOfWeek
+		summarizeBy: none
+		sourceColumn: DayNumberOfWeek
+
+		annotation SummarizationSetBy = Automatic
+
+	column EnglishDayNameOfWeek
+		dataType: string
+		sourceProviderType: varchar(20)
+		lineageTag: 82d6256c-3ada-49f3-a2a0-1213d41c5103
+		sourceLineageTag: EnglishDayNameOfWeek
+		summarizeBy: none
+		sourceColumn: EnglishDayNameOfWeek
+
+		annotation SummarizationSetBy = Automatic
+
+	column SpanishDayNameOfWeek
+		dataType: string
+		sourceProviderType: varchar(20)
+		lineageTag: d2d54e49-1174-4889-8c5f-3d56b763381d
+		sourceLineageTag: SpanishDayNameOfWeek
+		summarizeBy: none
+		sourceColumn: SpanishDayNameOfWeek
+
+		annotation SummarizationSetBy = Automatic
+
+	column FrenchDayNameOfWeek
+		dataType: string
+		sourceProviderType: varchar(20)
+		lineageTag: 7c074d34-447f-4924-b169-ebda6354ba7a
+		sourceLineageTag: FrenchDayNameOfWeek
+		summarizeBy: none
+		sourceColumn: FrenchDayNameOfWeek
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayNumberOfMonth
+		dataType: int64
+		formatString: 0
+		sourceProviderType: smallint
+		lineageTag: a3635839-b550-4ec3-bfb7-98ebcc02df57
+		sourceLineageTag: DayNumberOfMonth
+		summarizeBy: none
+		sourceColumn: DayNumberOfMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayNumberOfYear
+		dataType: int64
+		formatString: 0
+		sourceProviderType: smallint
+		lineageTag: 56584157-56f7-4969-aa50-65d02493e581
+		sourceLineageTag: DayNumberOfYear
+		summarizeBy: none
+		sourceColumn: DayNumberOfYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekNumberOfYear
+		dataType: int64
+		formatString: 0
+		sourceProviderType: smallint
+		lineageTag: 8a083362-f2f0-4361-b5e8-3a380468de7c
+		sourceLineageTag: WeekNumberOfYear
+		summarizeBy: none
+		sourceColumn: WeekNumberOfYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column EnglishMonthName
+		dataType: string
+		sourceProviderType: varchar(20)
+		lineageTag: 79a4fa01-05ef-4cd8-8db7-04960fbd7af8
+		sourceLineageTag: EnglishMonthName
+		summarizeBy: none
+		sourceColumn: EnglishMonthName
+
+		annotation SummarizationSetBy = Automatic
+
+	column SpanishMonthName
+		dataType: string
+		sourceProviderType: varchar(20)
+		lineageTag: 0eb47c92-41ff-4699-93a2-14c3f184827c
+		sourceLineageTag: SpanishMonthName
+		summarizeBy: none
+		sourceColumn: SpanishMonthName
+
+		annotation SummarizationSetBy = Automatic
+
+	column FrenchMonthName
+		dataType: string
+		sourceProviderType: varchar(20)
+		lineageTag: d2ca9ac9-7636-4f24-bc1b-a02bb4e2866e
+		sourceLineageTag: FrenchMonthName
+		summarizeBy: none
+		sourceColumn: FrenchMonthName
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthNumberOfYear
+		dataType: int64
+		formatString: 0
+		sourceProviderType: smallint
+		lineageTag: 466eb638-ea55-4519-a935-6f16b6fe8990
+		sourceLineageTag: MonthNumberOfYear
+		summarizeBy: none
+		sourceColumn: MonthNumberOfYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column CalendarQuarter
+		dataType: int64
+		formatString: 0
+		sourceProviderType: smallint
+		lineageTag: 44ae2136-6bb9-4036-9858-fb09b7c89a3d
+		sourceLineageTag: CalendarQuarter
+		summarizeBy: none
+		sourceColumn: CalendarQuarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column CalendarYear
+		dataType: int64
+		formatString: 0
+		sourceProviderType: smallint
+		lineageTag: 7e0472c6-a4c8-49fb-8f06-13ba3b67cf8e
+		sourceLineageTag: CalendarYear
+		summarizeBy: none
+		sourceColumn: CalendarYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column CalendarSemester
+		dataType: int64
+		formatString: 0
+		sourceProviderType: smallint
+		lineageTag: 09cc6d03-9fe2-4855-a94b-ecc46a3a9382
+		sourceLineageTag: CalendarSemester
+		summarizeBy: none
+		sourceColumn: CalendarSemester
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalQuarter
+		dataType: int64
+		formatString: 0
+		sourceProviderType: smallint
+		lineageTag: afcafba6-48f5-4a28-8399-571107666e35
+		sourceLineageTag: FiscalQuarter
+		summarizeBy: none
+		sourceColumn: FiscalQuarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalYear
+		dataType: int64
+		formatString: 0
+		sourceProviderType: smallint
+		lineageTag: 61c4cbb9-759d-4681-a1d4-f3b353d7d24e
+		sourceLineageTag: FiscalYear
+		summarizeBy: none
+		sourceColumn: FiscalYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalSemester
+		dataType: int64
+		formatString: 0
+		sourceProviderType: smallint
+		lineageTag: f913a36c-4abc-48a8-b7fe-f4058400deaa
+		sourceLineageTag: FiscalSemester
+		summarizeBy: none
+		sourceColumn: FiscalSemester
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimDate = entity
+		mode: directLake
+		source
+			entityName: DimDate
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

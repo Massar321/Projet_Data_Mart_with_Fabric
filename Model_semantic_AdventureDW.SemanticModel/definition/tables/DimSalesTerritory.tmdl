@@ -1,0 +1,65 @@
+table DimSalesTerritory
+	lineageTag: c26f6ff4-c9b6-400e-a2ec-7d1e3104df8a
+	sourceLineageTag: [dbo].[DimSalesTerritory]
+
+	column SalesTerritoryKey
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 4bb1fd4e-a74a-4051-a05e-23e5ed0f4491
+		sourceLineageTag: SalesTerritoryKey
+		summarizeBy: none
+		sourceColumn: SalesTerritoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesTerritoryAlternateKey
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 4dae2d11-cea2-417a-9d83-b1c08cf23113
+		sourceLineageTag: SalesTerritoryAlternateKey
+		summarizeBy: none
+		sourceColumn: SalesTerritoryAlternateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesTerritoryRegion
+		dataType: string
+		sourceProviderType: varchar(100)
+		lineageTag: 945d5503-832e-40f3-ac3f-c4414dd08a84
+		sourceLineageTag: SalesTerritoryRegion
+		summarizeBy: none
+		sourceColumn: SalesTerritoryRegion
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesTerritoryCountry
+		dataType: string
+		sourceProviderType: varchar(100)
+		lineageTag: d646e3dc-c68a-44ad-b8c5-ff1417e24933
+		sourceLineageTag: SalesTerritoryCountry
+		summarizeBy: none
+		sourceColumn: SalesTerritoryCountry
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesTerritoryGroup
+		dataType: string
+		sourceProviderType: varchar(100)
+		lineageTag: 09d59cf6-52a6-407d-87b5-a19e951f2874
+		sourceLineageTag: SalesTerritoryGroup
+		summarizeBy: none
+		sourceColumn: SalesTerritoryGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimSalesTerritory = entity
+		mode: directLake
+		source
+			entityName: DimSalesTerritory
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

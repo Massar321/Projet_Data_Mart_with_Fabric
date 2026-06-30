@@ -1,0 +1,385 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "Copy",
+        "typeProperties": {
+          "source": {
+            "type": "SqlServerSource",
+            "partitionOption": "None",
+            "queryTimeout": "02:00:00",
+            "datasetSettings": {
+              "type": "SqlServerTable",
+              "typeProperties": {
+                "schema": "dbo",
+                "table": "DimDate",
+                "database": "AdventureWorksDW2022"
+              },
+              "schema": [],
+              "externalReferences": {
+                "connection": "7dafd43c-7fc4-405e-b9f3-7593f3f7174c"
+              },
+              "annotations": []
+            }
+          },
+          "sink": {
+            "type": "DataWarehouseSink",
+            "preCopyScript": "Truncate Table dbo.DimDate",
+            "allowCopyCommand": true,
+            "copyCommandSettings": {},
+            "writeBehavior": "Insert",
+            "disableMetricsCollection": false,
+            "datasetSettings": {
+              "type": "DataWarehouseTable",
+              "typeProperties": {
+                "schema": "dbo",
+                "table": "DimDate"
+              },
+              "schema": [],
+              "linkedService": {
+                "name": "AdventureWorksDW2022",
+                "properties": {
+                  "type": "DataWarehouse",
+                  "typeProperties": {
+                    "artifactId": "cc8c40d1-e12f-8306-41a0-44ab98db0e3b",
+                    "endpoint": "hyi3k3xotsuutagnbkfzdkl7pq-qyunx3bn5yiubbzexiyn6qgmtm.datawarehouse.fabric.microsoft.com",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000"
+                  },
+                  "annotations": []
+                }
+              },
+              "annotations": []
+            }
+          },
+          "translator": {
+            "type": "TabularTranslator",
+            "typeConversion": true,
+            "typeConversionSettings": {
+              "allowDataTruncation": true,
+              "treatBooleanAsNumber": false
+            }
+          },
+          "enableStaging": true
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "DimDate",
+        "dependsOn": []
+      },
+      {
+        "type": "Copy",
+        "typeProperties": {
+          "source": {
+            "type": "SqlServerSource",
+            "partitionOption": "None",
+            "queryTimeout": "02:00:00",
+            "datasetSettings": {
+              "type": "SqlServerTable",
+              "typeProperties": {
+                "schema": "dbo",
+                "table": "DimCustomer",
+                "database": "AdventureWorksDW2022"
+              },
+              "schema": [],
+              "externalReferences": {
+                "connection": "7dafd43c-7fc4-405e-b9f3-7593f3f7174c"
+              },
+              "annotations": []
+            }
+          },
+          "sink": {
+            "type": "DataWarehouseSink",
+            "preCopyScript": "Truncate Table dbo.DimCustomer",
+            "allowCopyCommand": true,
+            "copyCommandSettings": {},
+            "writeBehavior": "Insert",
+            "disableMetricsCollection": false,
+            "datasetSettings": {
+              "type": "DataWarehouseTable",
+              "typeProperties": {
+                "schema": "dbo",
+                "table": "DimCustomer"
+              },
+              "schema": [],
+              "linkedService": {
+                "name": "AdventureWorksDW2022",
+                "properties": {
+                  "type": "DataWarehouse",
+                  "typeProperties": {
+                    "artifactId": "cc8c40d1-e12f-8306-41a0-44ab98db0e3b",
+                    "endpoint": "hyi3k3xotsuutagnbkfzdkl7pq-qyunx3bn5yiubbzexiyn6qgmtm.datawarehouse.fabric.microsoft.com",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000"
+                  },
+                  "annotations": []
+                }
+              },
+              "annotations": []
+            }
+          },
+          "translator": {
+            "type": "TabularTranslator",
+            "typeConversion": true,
+            "typeConversionSettings": {
+              "allowDataTruncation": true,
+              "treatBooleanAsNumber": false
+            }
+          },
+          "enableStaging": true
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "DimCustomer",
+        "dependsOn": [
+          {
+            "activity": "DimDate",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Copy",
+        "typeProperties": {
+          "source": {
+            "type": "SqlServerSource",
+            "sqlReaderQuery": "SELECT ProductKey, ProductAlternateKey, ProductSubcategoryKey,\nWeightUnitMeasureCode, SizeUnitMeasureCode, EnglishProductName,\nSpanishProductName, FrenchProductName, StandardCost, FinishedGoodsFlag,\nColor, SafetyStockLevel, ReorderPoint, ListPrice, Size, SizeRange,\nWeight, DaysToManufacture, ProductLine, DealerPrice, Class, Style,\nModelName, EnglishDescription, FrenchDescription, ChineseDescription,\nArabicDescription, HebrewDescription, ThaiDescription, GermanDescription,\nJapaneseDescription, TurkishDescription, StartDate, EndDate, Status\nFROM dbo.DimProduct",
+            "partitionOption": "None",
+            "queryTimeout": "02:00:00",
+            "datasetSettings": {
+              "type": "SqlServerTable",
+              "typeProperties": {
+                "schema": "dbo",
+                "table": "DimProduct",
+                "database": "AdventureWorksDW2022"
+              },
+              "schema": [],
+              "externalReferences": {
+                "connection": "7dafd43c-7fc4-405e-b9f3-7593f3f7174c"
+              },
+              "annotations": []
+            }
+          },
+          "sink": {
+            "type": "DataWarehouseSink",
+            "preCopyScript": "Truncate Table dbo.DimProduct",
+            "allowCopyCommand": true,
+            "copyCommandSettings": {},
+            "writeBehavior": "Insert",
+            "disableMetricsCollection": false,
+            "datasetSettings": {
+              "type": "DataWarehouseTable",
+              "typeProperties": {
+                "schema": "dbo",
+                "table": "DimProduct"
+              },
+              "schema": [],
+              "linkedService": {
+                "name": "AdventureWorksDW2022",
+                "properties": {
+                  "type": "DataWarehouse",
+                  "typeProperties": {
+                    "artifactId": "cc8c40d1-e12f-8306-41a0-44ab98db0e3b",
+                    "endpoint": "hyi3k3xotsuutagnbkfzdkl7pq-qyunx3bn5yiubbzexiyn6qgmtm.datawarehouse.fabric.microsoft.com",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000"
+                  },
+                  "annotations": []
+                }
+              },
+              "annotations": []
+            }
+          },
+          "translator": {
+            "type": "TabularTranslator",
+            "typeConversion": true,
+            "typeConversionSettings": {
+              "allowDataTruncation": true,
+              "treatBooleanAsNumber": false
+            }
+          },
+          "enableStaging": true
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "DimProduct",
+        "dependsOn": [
+          {
+            "activity": "DimCustomer",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Copy",
+        "typeProperties": {
+          "source": {
+            "type": "SqlServerSource",
+            "partitionOption": "None",
+            "queryTimeout": "02:00:00",
+            "datasetSettings": {
+              "type": "SqlServerTable",
+              "typeProperties": {
+                "schema": "dbo",
+                "table": "DimSalesTerritory",
+                "database": "AdventureWorksDW2022"
+              },
+              "schema": [],
+              "externalReferences": {
+                "connection": "7dafd43c-7fc4-405e-b9f3-7593f3f7174c"
+              },
+              "annotations": []
+            }
+          },
+          "sink": {
+            "type": "DataWarehouseSink",
+            "preCopyScript": "Truncate Table dbo.DimSalesTerritory",
+            "allowCopyCommand": true,
+            "copyCommandSettings": {},
+            "writeBehavior": "Insert",
+            "disableMetricsCollection": false,
+            "datasetSettings": {
+              "type": "DataWarehouseTable",
+              "typeProperties": {
+                "schema": "dbo",
+                "table": "DimSalesTerritory"
+              },
+              "schema": [],
+              "linkedService": {
+                "name": "AdventureWorksDW2022",
+                "properties": {
+                  "type": "DataWarehouse",
+                  "typeProperties": {
+                    "artifactId": "cc8c40d1-e12f-8306-41a0-44ab98db0e3b",
+                    "endpoint": "hyi3k3xotsuutagnbkfzdkl7pq-qyunx3bn5yiubbzexiyn6qgmtm.datawarehouse.fabric.microsoft.com",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000"
+                  },
+                  "annotations": []
+                }
+              },
+              "annotations": []
+            }
+          },
+          "translator": {
+            "type": "TabularTranslator",
+            "typeConversion": true,
+            "typeConversionSettings": {
+              "allowDataTruncation": true,
+              "treatBooleanAsNumber": false
+            }
+          },
+          "enableStaging": true
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "DimSalesTerritory",
+        "dependsOn": [
+          {
+            "activity": "DimProduct",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Copy",
+        "typeProperties": {
+          "source": {
+            "type": "SqlServerSource",
+            "partitionOption": "None",
+            "queryTimeout": "02:00:00",
+            "datasetSettings": {
+              "type": "SqlServerTable",
+              "typeProperties": {
+                "schema": "dbo",
+                "table": "FactInternetSales",
+                "database": "AdventureWorksDW2022"
+              },
+              "schema": [],
+              "externalReferences": {
+                "connection": "7dafd43c-7fc4-405e-b9f3-7593f3f7174c"
+              },
+              "annotations": []
+            }
+          },
+          "sink": {
+            "type": "DataWarehouseSink",
+            "preCopyScript": "Truncate Table dbo.FactInternetSales",
+            "allowCopyCommand": true,
+            "copyCommandSettings": {},
+            "writeBehavior": "Insert",
+            "disableMetricsCollection": false,
+            "datasetSettings": {
+              "type": "DataWarehouseTable",
+              "typeProperties": {
+                "schema": "dbo",
+                "table": "FactInternetSales"
+              },
+              "schema": [],
+              "linkedService": {
+                "name": "AdventureWorksDW2022",
+                "properties": {
+                  "type": "DataWarehouse",
+                  "typeProperties": {
+                    "artifactId": "cc8c40d1-e12f-8306-41a0-44ab98db0e3b",
+                    "endpoint": "hyi3k3xotsuutagnbkfzdkl7pq-qyunx3bn5yiubbzexiyn6qgmtm.datawarehouse.fabric.microsoft.com",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000"
+                  },
+                  "annotations": []
+                }
+              },
+              "annotations": []
+            }
+          },
+          "translator": {
+            "type": "TabularTranslator",
+            "typeConversion": true,
+            "typeConversionSettings": {
+              "allowDataTruncation": true,
+              "treatBooleanAsNumber": false
+            }
+          },
+          "enableStaging": true
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "FactInternetSales",
+        "dependsOn": [
+          {
+            "activity": "DimSalesTerritory",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

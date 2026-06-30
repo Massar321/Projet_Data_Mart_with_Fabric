@@ -1,0 +1,747 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "Lookup",
+        "typeProperties": {
+          "source": {
+            "type": "SqlServerSource",
+            "sqlReaderQuery": {
+              "value": "SELECT CONVERT(VARCHAR(50), last_lsn, 1) AS last_lsn\nFROM dbo.CDC_Watermark\nWHERE table_name = 'DimDate' ",
+              "type": "Expression"
+            },
+            "partitionOption": "None",
+            "queryTimeout": "02:00:00"
+          },
+          "datasetSettings": {
+            "type": "SqlServerTable",
+            "typeProperties": {
+              "database": "AdventureWorksDW2022"
+            },
+            "schema": [],
+            "externalReferences": {
+              "connection": "7dafd43c-7fc4-405e-b9f3-7593f3f7174c"
+            },
+            "annotations": []
+          }
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Lookup DimDate",
+        "dependsOn": []
+      },
+      {
+        "type": "Copy",
+        "typeProperties": {
+          "source": {
+            "type": "SqlServerSource",
+            "sqlReaderQuery": {
+              "value": "SELECT \n    DateKey,\n    CONVERT(VARCHAR(10), FullDateAlternateKey, 120) AS FullDateAlternateKey,\n    CONVERT(SMALLINT, DayNumberOfWeek) AS DayNumberOfWeek,\n    CONVERT(VARCHAR(20), EnglishDayNameOfWeek) AS EnglishDayNameOfWeek,\n    CONVERT(VARCHAR(20), SpanishDayNameOfWeek) AS SpanishDayNameOfWeek,\n    CONVERT(VARCHAR(20), FrenchDayNameOfWeek) AS FrenchDayNameOfWeek,\n    CONVERT(SMALLINT, DayNumberOfMonth) AS DayNumberOfMonth,\n    DayNumberOfYear,\n    CONVERT(SMALLINT, WeekNumberOfYear) AS WeekNumberOfYear,\n    CONVERT(VARCHAR(20), EnglishMonthName) AS EnglishMonthName,\n    CONVERT(VARCHAR(20), SpanishMonthName) AS SpanishMonthName,\n    CONVERT(VARCHAR(20), FrenchMonthName) AS FrenchMonthName,\n    CONVERT(SMALLINT, MonthNumberOfYear) AS MonthNumberOfYear,\n    CONVERT(SMALLINT, CalendarQuarter) AS CalendarQuarter,\n    CalendarYear,\n    CONVERT(SMALLINT, CalendarSemester) AS CalendarSemester,\n    CONVERT(SMALLINT, FiscalQuarter) AS FiscalQuarter,\n    FiscalYear,\n    CONVERT(SMALLINT, FiscalSemester) AS FiscalSemester\nFROM cdc.dbo_DimDate_CT\nWHERE __$operation IN (2, 4)\nAND __$start_lsn > CONVERT(BINARY(10), '@{activity('Lookup DimDate').output.firstRow.last_lsn}', 1)",
+              "type": "Expression"
+            },
+            "partitionOption": "None",
+            "queryTimeout": "02:00:00",
+            "datasetSettings": {
+              "type": "SqlServerTable",
+              "typeProperties": {
+                "database": "AdventureWorksDW2022"
+              },
+              "schema": [],
+              "externalReferences": {
+                "connection": "7dafd43c-7fc4-405e-b9f3-7593f3f7174c"
+              },
+              "annotations": []
+            }
+          },
+          "sink": {
+            "type": "DataWarehouseSink",
+            "allowCopyCommand": true,
+            "copyCommandSettings": {},
+            "writeBehavior": "Upsert",
+            "upsertSettings": {
+              "keys": [
+                "DateKey"
+              ]
+            },
+            "datasetSettings": {
+              "type": "DataWarehouseTable",
+              "typeProperties": {
+                "schema": "dbo",
+                "table": "DimDate"
+              },
+              "schema": [],
+              "linkedService": {
+                "name": "AdventureWorksDW2022",
+                "properties": {
+                  "type": "DataWarehouse",
+                  "typeProperties": {
+                    "artifactId": "cc8c40d1-e12f-8306-41a0-44ab98db0e3b",
+                    "endpoint": "hyi3k3xotsuutagnbkfzdkl7pq-qyunx3bn5yiubbzexiyn6qgmtm.datawarehouse.fabric.microsoft.com",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000"
+                  },
+                  "annotations": []
+                }
+              },
+              "annotations": []
+            }
+          },
+          "translator": {
+            "type": "TabularTranslator",
+            "typeConversion": true,
+            "typeConversionSettings": {
+              "allowDataTruncation": true,
+              "treatBooleanAsNumber": false
+            }
+          },
+          "enableStaging": true
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Copy DimDate",
+        "dependsOn": [
+          {
+            "activity": "Lookup DimDate",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "SqlServerStoredProcedure",
+        "typeProperties": {
+          "database": "AdventureWorksDW2022",
+          "storedProcedureName": "[dbo].[usp_UpdateCDCWatermark]",
+          "storedProcedureParameters": {
+            "table_name": {
+              "value": "DimDate",
+              "type": "String"
+            }
+          }
+        },
+        "externalReferences": {
+          "connection": "7dafd43c-7fc4-405e-b9f3-7593f3f7174c"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Stored procedure DimDate",
+        "dependsOn": [
+          {
+            "activity": "Copy DimDate",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Lookup",
+        "typeProperties": {
+          "source": {
+            "type": "SqlServerSource",
+            "sqlReaderQuery": {
+              "value": "SELECT CONVERT(VARCHAR(50), last_lsn, 1) AS last_lsn\nFROM dbo.CDC_Watermark\nWHERE table_name = 'DimCustomer' ",
+              "type": "Expression"
+            },
+            "partitionOption": "None",
+            "queryTimeout": "02:00:00"
+          },
+          "datasetSettings": {
+            "type": "SqlServerTable",
+            "typeProperties": {
+              "database": "AdventureWorksDW2022"
+            },
+            "schema": [],
+            "externalReferences": {
+              "connection": "7dafd43c-7fc4-405e-b9f3-7593f3f7174c"
+            },
+            "annotations": []
+          }
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Lookup DimCustomer",
+        "dependsOn": []
+      },
+      {
+        "type": "Copy",
+        "typeProperties": {
+          "source": {
+            "type": "SqlServerSource",
+            "sqlReaderQuery": {
+              "value": "SELECT \n    CustomerKey,\n    GeographyKey,\n    CustomerAlternateKey,\n    Title,\n    FirstName,\n    MiddleName,\n    LastName,\n    NameStyle,\n    BirthDate,\n    MaritalStatus,\n    Suffix,\n    Gender,\n    EmailAddress,\n    YearlyIncome,\n    TotalChildren,\n    NumberChildrenAtHome,\n    EnglishEducation,\n    SpanishEducation,\n    FrenchEducation,\n    EnglishOccupation,\n    SpanishOccupation,\n    FrenchOccupation,\n    HouseOwnerFlag,\n    NumberCarsOwned,\n    AddressLine1,\n    AddressLine2,\n    Phone,\n    DateFirstPurchase,\n    CommuteDistance\nFROM cdc.dbo_DimCustomer_CT\nWHERE __$operation IN (2, 4)\nAND __$start_lsn > CONVERT(BINARY(10), '@{activity('Lookup DimCustomer').output.firstRow.last_lsn}', 1)\nAND CustomerAlternateKey IS NOT NULL\n",
+              "type": "Expression"
+            },
+            "partitionOption": "None",
+            "queryTimeout": "02:00:00",
+            "datasetSettings": {
+              "type": "SqlServerTable",
+              "typeProperties": {
+                "database": "AdventureWorksDW2022"
+              },
+              "schema": [],
+              "externalReferences": {
+                "connection": "7dafd43c-7fc4-405e-b9f3-7593f3f7174c"
+              },
+              "annotations": []
+            }
+          },
+          "sink": {
+            "type": "DataWarehouseSink",
+            "allowCopyCommand": true,
+            "copyCommandSettings": {},
+            "writeBehavior": "Upsert",
+            "upsertSettings": {
+              "keys": [
+                "CustomerKey"
+              ]
+            },
+            "datasetSettings": {
+              "type": "DataWarehouseTable",
+              "typeProperties": {
+                "schema": "dbo",
+                "table": "DimCustomer"
+              },
+              "schema": [],
+              "linkedService": {
+                "name": "AdventureWorksDW2022",
+                "properties": {
+                  "type": "DataWarehouse",
+                  "typeProperties": {
+                    "artifactId": "cc8c40d1-e12f-8306-41a0-44ab98db0e3b",
+                    "endpoint": "hyi3k3xotsuutagnbkfzdkl7pq-qyunx3bn5yiubbzexiyn6qgmtm.datawarehouse.fabric.microsoft.com",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000"
+                  },
+                  "annotations": []
+                }
+              },
+              "annotations": []
+            }
+          },
+          "translator": {
+            "type": "TabularTranslator",
+            "typeConversion": true,
+            "typeConversionSettings": {
+              "allowDataTruncation": true,
+              "treatBooleanAsNumber": false
+            }
+          },
+          "enableStaging": true
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Copy DimCustomer",
+        "dependsOn": [
+          {
+            "activity": "Lookup DimCustomer",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "SqlServerStoredProcedure",
+        "typeProperties": {
+          "database": "AdventureWorksDW2022",
+          "storedProcedureName": "[dbo].[usp_UpdateCDCWatermark]",
+          "storedProcedureParameters": {
+            "table_name": {
+              "value": "DimCustomer",
+              "type": "String"
+            }
+          }
+        },
+        "externalReferences": {
+          "connection": "7dafd43c-7fc4-405e-b9f3-7593f3f7174c"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Stored procedure DimCustomer",
+        "dependsOn": [
+          {
+            "activity": "Copy DimCustomer",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Lookup",
+        "typeProperties": {
+          "source": {
+            "type": "SqlServerSource",
+            "sqlReaderQuery": {
+              "value": "SELECT CONVERT(VARCHAR(50), last_lsn, 1) AS last_lsn\nFROM dbo.CDC_Watermark\nWHERE table_name = 'DimProduct' ",
+              "type": "Expression"
+            },
+            "partitionOption": "None",
+            "queryTimeout": "02:00:00"
+          },
+          "datasetSettings": {
+            "type": "SqlServerTable",
+            "typeProperties": {
+              "database": "AdventureWorksDW2022"
+            },
+            "schema": [],
+            "externalReferences": {
+              "connection": "7dafd43c-7fc4-405e-b9f3-7593f3f7174c"
+            },
+            "annotations": []
+          }
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Lookup DimProduct",
+        "dependsOn": []
+      },
+      {
+        "type": "Copy",
+        "typeProperties": {
+          "source": {
+            "type": "SqlServerSource",
+            "sqlReaderQuery": {
+              "value": "SELECT \n    ProductKey,\n    ProductAlternateKey,\n    ProductSubcategoryKey,\n    WeightUnitMeasureCode,\n    SizeUnitMeasureCode,\n    EnglishProductName,\n    SpanishProductName,\n    FrenchProductName,\n    StandardCost,\n    FinishedGoodsFlag,\n    Color,\n    SafetyStockLevel,\n    ReorderPoint,\n    ListPrice,\n    Size,\n    SizeRange,\n    Weight,\n    DaysToManufacture,\n    ProductLine,\n    DealerPrice,\n    Class,\n    Style,\n    ModelName,\n    EnglishDescription,\n    FrenchDescription,\n    ChineseDescription,\n    ArabicDescription,\n    HebrewDescription,\n    ThaiDescription,\n    GermanDescription,\n    JapaneseDescription,\n    TurkishDescription,\n    StartDate,\n    EndDate,\n    Status\nFROM cdc.dbo_DimProduct_CT\nWHERE __$operation IN (2, 4)\nAND __$start_lsn > CONVERT(BINARY(10), '@{activity('Lookup DimProduct').output.firstRow.last_lsn}', 1)",
+              "type": "Expression"
+            },
+            "partitionOption": "None",
+            "queryTimeout": "02:00:00",
+            "datasetSettings": {
+              "type": "SqlServerTable",
+              "typeProperties": {
+                "database": "AdventureWorksDW2022"
+              },
+              "schema": [],
+              "externalReferences": {
+                "connection": "7dafd43c-7fc4-405e-b9f3-7593f3f7174c"
+              },
+              "annotations": []
+            }
+          },
+          "sink": {
+            "type": "DataWarehouseSink",
+            "allowCopyCommand": true,
+            "copyCommandSettings": {},
+            "writeBehavior": "Upsert",
+            "upsertSettings": {
+              "keys": [
+                "ProductKey"
+              ]
+            },
+            "datasetSettings": {
+              "type": "DataWarehouseTable",
+              "typeProperties": {
+                "schema": "dbo",
+                "table": "DimProduct"
+              },
+              "schema": [],
+              "linkedService": {
+                "name": "AdventureWorksDW2022",
+                "properties": {
+                  "type": "DataWarehouse",
+                  "typeProperties": {
+                    "artifactId": "cc8c40d1-e12f-8306-41a0-44ab98db0e3b",
+                    "endpoint": "hyi3k3xotsuutagnbkfzdkl7pq-qyunx3bn5yiubbzexiyn6qgmtm.datawarehouse.fabric.microsoft.com",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000"
+                  },
+                  "annotations": []
+                }
+              },
+              "annotations": []
+            }
+          },
+          "translator": {
+            "type": "TabularTranslator",
+            "typeConversion": true,
+            "typeConversionSettings": {
+              "allowDataTruncation": true,
+              "treatBooleanAsNumber": false
+            }
+          },
+          "enableStaging": true
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Copy DimCustomer_copy1",
+        "dependsOn": [
+          {
+            "activity": "Lookup DimProduct",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "SqlServerStoredProcedure",
+        "typeProperties": {
+          "database": "AdventureWorksDW2022",
+          "storedProcedureName": "[dbo].[usp_UpdateCDCWatermark]",
+          "storedProcedureParameters": {
+            "table_name": {
+              "value": "DimProduct",
+              "type": "String"
+            }
+          }
+        },
+        "externalReferences": {
+          "connection": "7dafd43c-7fc4-405e-b9f3-7593f3f7174c"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Stored procedure DimCustomer_copy1",
+        "dependsOn": [
+          {
+            "activity": "Copy DimCustomer_copy1",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Lookup",
+        "typeProperties": {
+          "source": {
+            "type": "SqlServerSource",
+            "sqlReaderQuery": {
+              "value": "SELECT CONVERT(VARCHAR(50), last_lsn, 1) AS last_lsn\nFROM dbo.CDC_Watermark\nWHERE table_name = 'DimSalesTerritory' ",
+              "type": "Expression"
+            },
+            "partitionOption": "None",
+            "queryTimeout": "02:00:00"
+          },
+          "datasetSettings": {
+            "type": "SqlServerTable",
+            "typeProperties": {
+              "database": "AdventureWorksDW2022"
+            },
+            "schema": [],
+            "externalReferences": {
+              "connection": "7dafd43c-7fc4-405e-b9f3-7593f3f7174c"
+            },
+            "annotations": []
+          }
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Lookup DimSalesTerritory",
+        "dependsOn": []
+      },
+      {
+        "type": "Copy",
+        "typeProperties": {
+          "source": {
+            "type": "SqlServerSource",
+            "sqlReaderQuery": {
+              "value": "SELECT \n    SalesTerritoryKey,\n    SalesTerritoryAlternateKey,\n    SalesTerritoryRegion,\n    SalesTerritoryCountry,\n    SalesTerritoryGroup,\n    CONVERT(VARBINARY(MAX), SalesTerritoryImage) AS SalesTerritoryImage\nFROM cdc.dbo_DimSalesTerritory_CT\nWHERE __$operation IN (2, 4)\nAND __$start_lsn > CONVERT(BINARY(10), '@{activity('Lookup DimSalesTerritory').output.firstRow.last_lsn}', 1)\nAND SalesTerritoryAlternateKey IS NOT NULL\n",
+              "type": "Expression"
+            },
+            "partitionOption": "None",
+            "queryTimeout": "02:00:00",
+            "datasetSettings": {
+              "type": "SqlServerTable",
+              "typeProperties": {
+                "database": "AdventureWorksDW2022"
+              },
+              "schema": [],
+              "externalReferences": {
+                "connection": "7dafd43c-7fc4-405e-b9f3-7593f3f7174c"
+              },
+              "annotations": []
+            }
+          },
+          "sink": {
+            "type": "DataWarehouseSink",
+            "allowCopyCommand": true,
+            "copyCommandSettings": {},
+            "writeBehavior": "Upsert",
+            "upsertSettings": {
+              "keys": [
+                "SalesTerritoryKey"
+              ]
+            },
+            "datasetSettings": {
+              "type": "DataWarehouseTable",
+              "typeProperties": {
+                "schema": "dbo",
+                "table": "DimSalesTerritory"
+              },
+              "schema": [],
+              "linkedService": {
+                "name": "AdventureWorksDW2022",
+                "properties": {
+                  "type": "DataWarehouse",
+                  "typeProperties": {
+                    "artifactId": "cc8c40d1-e12f-8306-41a0-44ab98db0e3b",
+                    "endpoint": "hyi3k3xotsuutagnbkfzdkl7pq-qyunx3bn5yiubbzexiyn6qgmtm.datawarehouse.fabric.microsoft.com",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000"
+                  },
+                  "annotations": []
+                }
+              },
+              "annotations": []
+            }
+          },
+          "translator": {
+            "type": "TabularTranslator",
+            "typeConversion": true,
+            "typeConversionSettings": {
+              "allowDataTruncation": true,
+              "treatBooleanAsNumber": false
+            }
+          },
+          "enableStaging": true
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Copy DimSalesTerritory",
+        "dependsOn": [
+          {
+            "activity": "Lookup DimSalesTerritory",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "SqlServerStoredProcedure",
+        "typeProperties": {
+          "database": "AdventureWorksDW2022",
+          "storedProcedureName": "[dbo].[usp_UpdateCDCWatermark]",
+          "storedProcedureParameters": {
+            "table_name": {
+              "value": "DimSalesTerritory",
+              "type": "String"
+            }
+          }
+        },
+        "externalReferences": {
+          "connection": "7dafd43c-7fc4-405e-b9f3-7593f3f7174c"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Stored procedure DimSalesTerritory",
+        "dependsOn": [
+          {
+            "activity": "Copy DimSalesTerritory",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Lookup",
+        "typeProperties": {
+          "source": {
+            "type": "SqlServerSource",
+            "sqlReaderQuery": {
+              "value": "SELECT CONVERT(VARCHAR(50), last_lsn, 1) AS last_lsn\nFROM dbo.CDC_Watermark\nWHERE table_name = 'FactInternetSales' ",
+              "type": "Expression"
+            },
+            "partitionOption": "None",
+            "queryTimeout": "02:00:00"
+          },
+          "datasetSettings": {
+            "type": "SqlServerTable",
+            "typeProperties": {
+              "database": "AdventureWorksDW2022"
+            },
+            "schema": [],
+            "externalReferences": {
+              "connection": "7dafd43c-7fc4-405e-b9f3-7593f3f7174c"
+            },
+            "annotations": []
+          }
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Lookup FactInternetSales",
+        "dependsOn": []
+      },
+      {
+        "type": "Copy",
+        "typeProperties": {
+          "source": {
+            "type": "SqlServerSource",
+            "sqlReaderQuery": {
+              "value": "SELECT \n    ProductKey,\n    OrderDateKey,\n    DueDateKey,\n    ShipDateKey,\n    CustomerKey,\n    PromotionKey,\n    CurrencyKey,\n    SalesTerritoryKey,\n    SalesOrderNumber,\n    SalesOrderLineNumber,\n    RevisionNumber,\n    OrderQuantity,\n    UnitPrice,\n    ExtendedAmount,\n    UnitPriceDiscountPct,\n    DiscountAmount,\n    ProductStandardCost,\n    TotalProductCost,\n    SalesAmount,\n    TaxAmt,\n    Freight,\n    CarrierTrackingNumber,\n    CustomerPONumber,\n    OrderDate,\n    DueDate,\n    ShipDate\nFROM cdc.dbo_FactInternetSales_CT\nWHERE __$operation IN (2, 4)\nAND __$start_lsn > CONVERT(BINARY(10), '@{activity('Lookup FactInternetSales').output.firstRow.last_lsn}', 1)",
+              "type": "Expression"
+            },
+            "partitionOption": "None",
+            "queryTimeout": "02:00:00",
+            "datasetSettings": {
+              "type": "SqlServerTable",
+              "typeProperties": {
+                "database": "AdventureWorksDW2022"
+              },
+              "schema": [],
+              "externalReferences": {
+                "connection": "7dafd43c-7fc4-405e-b9f3-7593f3f7174c"
+              },
+              "annotations": []
+            }
+          },
+          "sink": {
+            "type": "DataWarehouseSink",
+            "allowCopyCommand": true,
+            "copyCommandSettings": {},
+            "writeBehavior": "Upsert",
+            "upsertSettings": {
+              "keys": [
+                "SalesOrderNumber",
+                "SalesOrderLineNumber"
+              ]
+            },
+            "datasetSettings": {
+              "type": "DataWarehouseTable",
+              "typeProperties": {
+                "schema": "dbo",
+                "table": "FactInternetSales"
+              },
+              "schema": [],
+              "linkedService": {
+                "name": "AdventureWorksDW2022",
+                "properties": {
+                  "type": "DataWarehouse",
+                  "typeProperties": {
+                    "artifactId": "cc8c40d1-e12f-8306-41a0-44ab98db0e3b",
+                    "endpoint": "hyi3k3xotsuutagnbkfzdkl7pq-qyunx3bn5yiubbzexiyn6qgmtm.datawarehouse.fabric.microsoft.com",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000"
+                  },
+                  "annotations": []
+                }
+              },
+              "annotations": []
+            }
+          },
+          "translator": {
+            "type": "TabularTranslator",
+            "typeConversion": true,
+            "typeConversionSettings": {
+              "allowDataTruncation": true,
+              "treatBooleanAsNumber": false
+            }
+          },
+          "enableStaging": true
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Copy FactInternetSales",
+        "dependsOn": [
+          {
+            "activity": "Lookup FactInternetSales",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "SqlServerStoredProcedure",
+        "typeProperties": {
+          "database": "AdventureWorksDW2022",
+          "storedProcedureName": "[dbo].[usp_UpdateCDCWatermark]",
+          "storedProcedureParameters": {
+            "table_name": {
+              "value": "FactInternetSales",
+              "type": "String"
+            }
+          }
+        },
+        "externalReferences": {
+          "connection": "7dafd43c-7fc4-405e-b9f3-7593f3f7174c"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Stored procedure DimSalesTerritory_copy1",
+        "dependsOn": [
+          {
+            "activity": "Copy FactInternetSales",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

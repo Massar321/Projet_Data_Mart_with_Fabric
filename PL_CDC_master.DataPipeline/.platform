@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "PL_CDC_master"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "292fc3fa-e13e-bb30-4238-afee305ea21d"
+  }
+}

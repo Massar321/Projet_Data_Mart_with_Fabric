@@ -1,0 +1,16 @@
+relationship 6d9ba582-2c5b-e38d-81fa-4fdfbb746bd3
+	fromColumn: FactInternetSales.CustomerKey
+	toColumn: DimCustomer.CustomerKey
+
+relationship 3c047c39-3ab2-85bb-4c55-b0dae3888f73
+	fromColumn: FactInternetSales.OrderDateKey
+	toColumn: DimDate.DateKey
+
+relationship d58e52a5-d519-bfa0-6cf4-cbcd9a5e199c
+	fromColumn: FactInternetSales.ProductKey
+	toColumn: DimProduct.ProductKey
+
+relationship 6b5a636c-6f5e-a731-732b-ab47f3751e72
+	fromColumn: FactInternetSales.SalesTerritoryKey
+	toColumn: DimSalesTerritory.SalesTerritoryKey
+
